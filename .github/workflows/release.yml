@@ -1,11 +1,14 @@
-# One-click release: Actions -> "Publish release" -> Run workflow.
+# One-click release: Actions -> "Publish release" -> Run workflow. Pushing a tag like v1.0.5 does the same.
 #
 # Makes the GitHub release v<version> from the finished files in release/ on main:
 #   DBNC-All-In-One-<version>-Windows-Setup.exe, DBNC-All-In-One-<version>-Android.apk, SHA256SUMS.txt
 # They're built and signed on the maker's PC, because the Android signing key never goes on GitHub.
 # It stops when a file doesn't match SHA256SUMS.txt or the version of the source.
 name: Publish release
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
 permissions:
   contents: write
 jobs:
@@ -20,9 +23,18 @@ jobs:
           v=$(sed -n "s/.*versionName '\(.*\)'.*/\1/p" android/app/build.gradle)
           grep -q "V=$v\$" windows/build.sh || { echo "::error::Windows and Android have different versions."; exit 1; }
           [ -d release ] || { echo "::error::There is no release folder yet."; exit 1; }
+          case "$GITHUB_REF" in refs/tags/*) [ "$GITHUB_REF_NAME" = "v$v" ] || { echo "::error::The tag should be v$v."; exit 1; };; esac
           cd release
           sha256sum -c SHA256SUMS.txt
           files=("DBNC-All-In-One-$v-Windows-Setup.exe" "DBNC-All-In-One-$v-Android.apk" SHA256SUMS.txt)
           ls -l "${files[@]}"
-          { echo "Node, wallet and miner in one app, for Windows and Android."; echo; echo "How to install it and what to know about mining: see the [README](https://github.com/$GITHUB_REPOSITORY#readme)."; echo; echo '```'; cat SHA256SUMS.txt; echo '```'; } > /tmp/notes.md
+          {
+            echo "Node, wallet and miner in one app, for Windows 10 and 11 and for Android 9 or newer."
+            echo
+            cat NOTES.md
+            echo
+            echo "How to install it: see the [README](https://github.com/$GITHUB_REPOSITORY#readme)."
+            echo
+            echo '```'; cat SHA256SUMS.txt; echo '```'
+          } > /tmp/notes.md
           gh release create "v$v" "${files[@]}" --target "$GITHUB_SHA" --title "DBNC All In One $v" --notes-file /tmp/notes.md

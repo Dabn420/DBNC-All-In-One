@@ -1,0 +1,2 @@
+23a139ad8392743a096b952583bbe0b8f424cabdd0140e96c03bb2802b922588  DBNC-All-In-One-1.0.5-Windows-Setup.exe
+49a35e9827f4eb8dbad590b90e7046fa6aef6598f8a6cc756222b031461a5ce4  DBNC-All-In-One-1.0.5-Android.apk

@@ -4,11 +4,11 @@ A Dabn Coin (DBNC) node, wallet and miner in one simple app, for Windows and And
 
 New to Dabn Coin? Start with the [website](https://dabn420.github.io/Dabn-Coin-DBNC-/). Want only a node on one PC and a wallet on another? The [separate programs](https://github.com/Dabn420/Dabn-Coin-DBNC-) are still there, and both kinds work on the same network.
 
-> **Being tested.** Version 1.0.5 is on its way. The two downloads will be under [Releases](../../releases) when it's ready.
+> **Brand new.** 1.0.5 is the first version. Write down your 12 words, start with a small amount, and please [report any problem](../../issues).
 
 ## Install
 
-Get both files from [Releases](../../releases).
+Get the file for your PC or phone from the [newest release](../../releases/latest).
 
 **Windows 10 or 11, 64-bit.** Run `DBNC-All-In-One-1.0.5-Windows-Setup.exe`. It installs only for you and doesn't ask for admin rights. The setup isn't signed with a paid certificate, so Windows may say "Windows protected your PC". Check the file's SHA-256 against `SHA256SUMS.txt` first, then choose More info, Run anyway.
 
@@ -35,7 +35,7 @@ On Windows:
 
 - No mining program is in the setup. When you turn mining on, the app downloads [XMRig](https://github.com/xmrig/xmrig) 6.27.0 from its makers, and checks its fingerprint before it's unpacked and before every start. XMRig mines 1% of the time for its makers. Dabns Domain takes nothing.
 - Windows Security and other antivirus programs often remove mining programs. The app never changes your antivirus settings. It tells you what happened, and the choice is yours.
-- **NVIDIA graphics cards** are optional. The app looks at your card and driver and downloads the matching [CUDA plugin](https://github.com/xmrig/xmrig-cuda) (12.9, 11.8 or 10.2). Dabn Coin is made for processors, so a card adds only a little and uses a lot of power.
+- **NVIDIA graphics cards** are optional and still experimental. The app looks at your card and driver and downloads the matching [CUDA plugin](https://github.com/xmrig/xmrig-cuda) (12.9, 11.8 or 10.2). Dabn Coin is made for processors, so a card adds only a little and uses a lot of power.
 - Fast mode is optional. It asks Windows for permission so XMRig can use large memory pages.
 
 ## Where your things are
