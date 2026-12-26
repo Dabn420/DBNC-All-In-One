@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DBNC All In One</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<section id="lock" hidden>
+  <form id="pinform" autocomplete="off">
+    <img src="icon.png" alt="" width="88" height="88">
+    <h1 id="locktitle">DBNC All In One</h1>
+    <p id="lockhint" aria-live="polite"></p>
+    <input id="pin" type="password" inputmode="numeric" maxlength="12" aria-label="PIN" autocomplete="off">
+    <button class="go" type="submit">OK</button>
+    <p class="ver" id="lockver"></p>
+  </form>
+</section>
+<div id="app" hidden>
+  <header>
+    <img src="icon.png" alt="" width="48" height="48">
+    <div><h1>DBNC All In One</h1><p id="sub" aria-live="polite"></p></div>
+    <button id="dolock">Lock</button>
+  </header>
+  <nav id="tabs" aria-label="Pages">
+    <button data-t="over" class="tab">Overview</button><button data-t="wallet" class="tab">Wallet</button><button data-t="miner" class="tab">Miner</button><button data-t="node" class="tab">Node</button><button data-t="links" class="tab">Links</button><button data-t="set" class="tab">Settings</button>
+  </nav>
+  <main id="p-over" hidden>
+    <section class="card wide" id="o-steps" hidden></section>
+    <section class="card" id="o-wallet"></section>
+    <section class="card" id="o-miner"></section>
+    <section class="card" id="o-node"></section>
+    <section class="card wide" id="o-log"></section>
+  </main>
+  <main id="p-wallet" hidden>
+    <section class="card wide" id="w-new" hidden></section>
+    <section class="card" id="w-bal"></section><section class="card" id="w-recv"></section><section class="card wide" id="w-txs"></section>
+  </main>
+  <main id="p-miner" hidden>
+    <section class="card wide warn" id="m-risk" hidden></section>
+    <section class="card" id="m-cpu"></section><section class="card" id="m-gpu"></section>
+    <section class="card" id="m-pay"></section><section class="card" id="m-lan"></section>
+    <section class="card wide" id="m-out"></section>
+  </main>
+  <main id="p-node" hidden><section class="card" id="n-main"></section><section class="card" id="n-set"></section><section class="card wide" id="n-peers"></section></main>
+  <main id="p-links" hidden></main>
+  <main id="p-set" hidden></main>
+</div>
+<dialog id="dlg"><form method="dialog"><h2 id="d-title"></h2><p id="d-text"></p><div id="d-body"></div><div class="row"><button value="no" id="d-no" formnovalidate>Cancel</button><button value="yes" class="go" id="d-yes">OK</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# One-click release: Actions -> "Publish release" -> Run workflow.
+#
+# Makes the GitHub release v<version> from the finished files in release/ on main:
+#   DBNC-All-In-One-<version>-Windows-Setup.exe, DBNC-All-In-One-<version>-Android.apk, SHA256SUMS.txt
+# They're built and signed on the maker's PC, because the Android signing key never goes on GitHub.
+# It stops when a file doesn't match SHA256SUMS.txt or the version of the source.
+name: Publish release
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the files and publish them
+        run: |
+          v=$(sed -n "s/.*versionName '\(.*\)'.*/\1/p" android/app/build.gradle)
+          grep -q "V=$v\$" windows/build.sh || { echo "::error::Windows and Android have different versions."; exit 1; }
+          [ -d release ] || { echo "::error::There is no release folder yet."; exit 1; }
+          cd release
+          sha256sum -c SHA256SUMS.txt
+          files=("DBNC-All-In-One-$v-Windows-Setup.exe" "DBNC-All-In-One-$v-Android.apk" SHA256SUMS.txt)
+          ls -l "${files[@]}"
+          { echo "Node, wallet and miner in one app, for Windows and Android."; echo; echo "How to install it and what to know about mining: see the [README](https://github.com/$GITHUB_REPOSITORY#readme)."; echo; echo '```'; cat SHA256SUMS.txt; echo '```'; } > /tmp/notes.md
+          gh release create "v$v" "${files[@]}" --target "$GITHUB_SHA" --title "DBNC All In One $v" --notes-file /tmp/notes.md
